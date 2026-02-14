@@ -1,0 +1,20 @@
+<% if (flash.success) { %>
+  <div class="flash-container">
+    <div class="alert success"><%= flash.success %></div>
+  </div>
+<% } %>
+<% if (flash.danger) { %>
+  <div class="flash-container">
+    <div class="alert danger"><%= flash.danger %></div>
+  </div>
+<% } %>
+<% if (flash.warning) { %>
+  <div class="flash-container">
+    <div class="alert warning"><%= flash.warning %></div>
+  </div>
+<% } %>
+<% if (flash.info) { %>
+  <div class="flash-container">
+    <div class="alert info"><%= flash.info %></div>
+  </div>
+<% } %>

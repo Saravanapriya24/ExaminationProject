@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available Exams - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <h1>Available Exams</h1>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Time Limit (min)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (exams && exams.length > 0) { %>
+          <% exams.forEach((exam) => { %>
+            <tr>
+              <td><%= exam.title %></td>
+              <td><%= exam.description %></td>
+              <td><%= exam.timeLimitMinutes %></td>
+              <td>
+                <a class="btn small primary" href="/student/exams/<%= exam._id %>/attempt">Start</a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="4">No exams are currently available.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

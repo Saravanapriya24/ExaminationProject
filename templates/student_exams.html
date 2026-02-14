@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Available Exams{% endblock %}
+{% block content %}
+<h1>Available Exams</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Time Limit (min)</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for exam in exams %}
+      <tr>
+        <td>{{ exam['title'] }}</td>
+        <td>{{ exam['description'] }}</td>
+        <td>{{ exam['time_limit_minutes'] }}</td>
+        <td>
+          <a class="btn small primary" href="{{ url_for('attempt_exam', exam_id=exam['id']) }}">Start</a>
+        </td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="4">No exams are currently available.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

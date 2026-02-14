@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= exam ? 'Edit Exam' : 'Create Exam' %> - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <div class="form-card">
+      <h2><%= exam ? 'Edit Exam' : 'Create Exam' %></h2>
+      <form method="post">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="<%= exam ? exam.title : '' %>" required />
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3"><%= exam ? exam.description : '' %></textarea>
+
+        <label for="time_limit_minutes">Time Limit (minutes)</label>
+        <input type="number" id="time_limit_minutes" name="time_limit_minutes" min="1" value="<%= exam ? exam.timeLimitMinutes : 30 %>" required />
+
+        <% if (exam) { %>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="is_active" name="is_active" <%= exam.isActive ? 'checked' : '' %> />
+            Active
+          </label>
+        <% } %>
+
+        <button type="submit" class="btn primary">Save</button>
+        <a href="/admin/exams" class="btn secondary">Back</a>
+      </form>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

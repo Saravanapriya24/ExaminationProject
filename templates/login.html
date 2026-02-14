@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Login - Online Exam{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h2>Login</h2>
+  <form method="post">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required />
+
+    <button type="submit" class="btn primary">Login</button>
+  </form>
+  <p class="hint">No account? <a href="{{ url_for('register') }}">Register as a student</a>.</p>
+</div>
+{% endblock %}

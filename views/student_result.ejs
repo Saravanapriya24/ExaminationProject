@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result: <%= result.examId ? result.examId.title : 'Exam' %> - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <h1>Result - <%= result.examId ? result.examId.title : 'Exam' %></h1>
+    <p><strong>Score:</strong> <%= result.score %> / <%= result.totalQuestions %></p>
+    <p><strong>Submitted At:</strong> <%= new Date(result.submittedAt).toLocaleString() %></p>
+
+    <h2 class="mt">Your Answers</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Your Answer</th>
+          <th>Correct?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (result.answers && result.answers.length > 0) { %>
+          <% result.answers.forEach((a) => { %>
+            <tr>
+              <td><%= a.questionId ? a.questionId.questionText : 'N/A' %></td>
+              <td>
+                <% if (a.selectedOptionIndex !== null && a.questionId && a.questionId.options[a.selectedOptionIndex]) { %>
+                  <%= a.questionId.options[a.selectedOptionIndex].optionText %>
+                <% } else { %>
+                  No answer
+                <% } %>
+              </td>
+              <td><%= a.isCorrect ? 'Yes' : 'No' %></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="3">No answers recorded.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <a href="/student/results" class="btn secondary">Back to My Results</a>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

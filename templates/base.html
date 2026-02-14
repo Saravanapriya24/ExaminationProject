@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Online Examination System{% endblock %}</title>
+  <!-- Simple responsive layout using custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">Online Exam</div>
+    <nav class="nav-links">
+      {% if g.user %}
+        {% if session.get('role') == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+          <a href="{{ url_for('admin_exams') }}">Exams</a>
+          <a href="{{ url_for('admin_results') }}">Results</a>
+        {% elif session.get('role') == 'student' %}
+          <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('student_exams') }}">Exams</a>
+          <a href="{{ url_for('student_results') }}">My Results</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout ({{ g.user['username'] }})</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="page-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>&copy; {{ 2025 }} Online Examination System</span>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <div class="center-card">
+      <h1>Online Examination System</h1>
+      <p>Welcome to the simple online examination platform.</p>
+      <div class="actions">
+        <a href="/login" class="btn primary">Login</a>
+        <a href="/register" class="btn secondary">Student Registration</a>
+      </div>
+      <p class="hint">Default admin credentials: <strong>admin / admin123</strong></p>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

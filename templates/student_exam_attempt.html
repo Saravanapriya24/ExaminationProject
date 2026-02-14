@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Exam: {{ exam['title'] }}{% endblock %}
+{% block content %}
+<h1>{{ exam['title'] }}</h1>
+<p>{{ exam['description'] }}</p>
+<p><strong>Time Limit:</strong> {{ exam['time_limit_minutes'] }} minutes</p>
+
+<div id="timer" class="timer">Time Remaining: --:--</div>
+
+<form id="exam-form" method="post" action="{{ url_for('submit_exam', exam_id=exam['id']) }}">
+  {% for q in questions %}
+    <div class="exam-question">
+      <p><strong>Q{{ loop.index }}.</strong> {{ q['question_text'] }}</p>
+      <div class="options">
+        {% for opt in question_options[q['id']] %}
+          <label class="option-item">
+            <input type="radio" name="question_{{ q['id'] }}" value="{{ opt['id'] }}" />
+            {{ opt['option_text'] }}
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <button type="submit" class="btn primary">Submit Exam</button>
+</form>
+
+<p class="hint">Your answers will be auto-submitted when time is over.</p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Simple countdown timer in seconds, injected from the backend
+  let remaining = parseInt('{{ remaining_seconds }}');
+
+  function formatTime(seconds) {
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    return m + ':' + s;
+  }
+
+  function updateTimer() {
+    const timerEl = document.getElementById('timer');
+    if (!timerEl) return;
+
+    timerEl.textContent = 'Time Remaining: ' + formatTime(remaining);
+
+    if (remaining <= 0) {
+      // Auto-submit when time is up
+      timerEl.textContent = 'Time is up. Submitting...';
+      document.getElementById('exam-form').submit();
+      return;
+    }
+
+    remaining -= 1;
+    setTimeout(updateTimer, 1000);
+  }
+
+  // Start the timer when the page finishes loading
+  window.addEventListener('load', function () {
+    updateTimer();
+  });
+</script>
+{% endblock %}

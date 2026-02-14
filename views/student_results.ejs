@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Results - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <h1>My Results</h1>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Exam</th>
+          <th>Score</th>
+          <th>Submitted At</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (results && results.length > 0) { %>
+          <% results.forEach((r) => { %>
+            <tr>
+              <td><%= r.examId ? r.examId.title : 'N/A' %></td>
+              <td><%= r.score %> / <%= r.totalQuestions %></td>
+              <td><%= new Date(r.submittedAt).toLocaleString() %></td>
+              <td>
+                <a class="btn small" href="/student/results/<%= r._id %>">View</a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="4">You have not attempted any exams yet.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

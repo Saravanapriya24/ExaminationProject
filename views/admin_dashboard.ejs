@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <h1>Admin Dashboard</h1>
+    <div class="grid-3">
+      <div class="stat-card">
+        <h3>Total Exams</h3>
+        <p><%= totalExams %></p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Students</h3>
+        <p><%= totalStudents %></p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Attempts</h3>
+        <p><%= totalResults %></p>
+      </div>
+    </div>
+    <div class="actions mt">
+      <a class="btn primary" href="/admin/exams">Manage Exams</a>
+      <a class="btn secondary" href="/admin/results">View Results</a>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

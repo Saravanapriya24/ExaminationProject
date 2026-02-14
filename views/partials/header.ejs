@@ -1,0 +1,20 @@
+<header class="top-bar">
+  <div class="brand">Online Exam</div>
+  <nav class="nav-links">
+    <% if (user) { %>
+      <% if (role === 'admin') { %>
+        <a href="/admin/dashboard">Admin Dashboard</a>
+        <a href="/admin/exams">Exams</a>
+        <a href="/admin/results">Results</a>
+      <% } else if (role === 'student') { %>
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/student/exams">Exams</a>
+        <a href="/student/results">My Results</a>
+      <% } %>
+      <a href="/logout">Logout (<%= user.username %>)</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </nav>
+</header>

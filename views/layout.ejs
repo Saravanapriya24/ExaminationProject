@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%- typeof title !== 'undefined' ? title : 'Online Examination System' %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">Online Exam</div>
+    <nav class="nav-links">
+      <% if (user) { %>
+        <% if (role === 'admin') { %>
+          <a href="/admin/dashboard">Admin Dashboard</a>
+          <a href="/admin/exams">Exams</a>
+          <a href="/admin/results">Results</a>
+        <% } else if (role === 'student') { %>
+          <a href="/student/dashboard">Dashboard</a>
+          <a href="/student/exams">Exams</a>
+          <a href="/student/results">My Results</a>
+        <% } %>
+        <a href="/logout">Logout (<%= user.username %>)</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <% if (flash.success) { %>
+      <div class="flash-container">
+        <div class="alert success"><%= flash.success %></div>
+      </div>
+    <% } %>
+    <% if (flash.danger) { %>
+      <div class="flash-container">
+        <div class="alert danger"><%= flash.danger %></div>
+      </div>
+    <% } %>
+    <% if (flash.warning) { %>
+      <div class="flash-container">
+        <div class="alert warning"><%= flash.warning %></div>
+      </div>
+    <% } %>
+    <% if (flash.info) { %>
+      <div class="flash-container">
+        <div class="alert info"><%= flash.info %></div>
+      </div>
+    <% } %>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; 2025 Online Examination System</span>
+  </footer>
+</body>
+</html>

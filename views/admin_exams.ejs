@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Exams - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <div class="header-row">
+      <h1>Exams</h1>
+      <a class="btn primary" href="/admin/exams/create">Create New Exam</a>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Time Limit (min)</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (exams && exams.length > 0) { %>
+          <% exams.forEach((exam) => { %>
+            <tr>
+              <td><%= exam._id %></td>
+              <td><%= exam.title %></td>
+              <td><%= exam.timeLimitMinutes %></td>
+              <td><%= exam.isActive ? 'Yes' : 'No' %></td>
+              <td>
+                <a class="btn small" href="/admin/exams/<%= exam._id %>/edit">Edit</a>
+                <a class="btn small" href="/admin/exams/<%= exam._id %>/questions">Questions</a>
+                <form method="post" action="/admin/exams/<%= exam._id %>/delete" class="inline-form" onsubmit="return confirm('Delete this exam?');">
+                  <button type="submit" class="btn small danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="5">No exams created yet.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

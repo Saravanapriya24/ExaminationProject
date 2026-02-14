@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit Exam' if exam else 'Create Exam' }}{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h2>{{ 'Edit Exam' if exam else 'Create Exam' }}</h2>
+  <form method="post">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ exam['title'] if exam }}" required />
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3">{{ exam['description'] if exam }}</textarea>
+
+    <label for="time_limit_minutes">Time Limit (minutes)</label>
+    <input type="number" id="time_limit_minutes" name="time_limit_minutes" min="1" value="{{ exam['time_limit_minutes'] if exam else 30 }}" required />
+
+    {% if exam %}
+      <label class="checkbox-inline">
+        <input type="checkbox" id="is_active" name="is_active" {% if exam['is_active'] %}checked{% endif %} />
+        Active
+      </label>
+    {% endif %}
+
+    <button type="submit" class="btn primary">Save</button>
+    <a href="{{ url_for('admin_exams') }}" class="btn secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

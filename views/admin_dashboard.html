@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="grid-3">
+  <div class="stat-card">
+    <h3>Total Exams</h3>
+    <p>{{ total_exams }}</p>
+  </div>
+  <div class="stat-card">
+    <h3>Total Students</h3>
+    <p>{{ total_students }}</p>
+  </div>
+  <div class="stat-card">
+    <h3>Total Attempts</h3>
+    <p>{{ total_results }}</p>
+  </div>
+</div>
+<div class="actions mt">
+  <a class="btn primary" href="{{ url_for('admin_exams') }}">Manage Exams</a>
+  <a class="btn secondary" href="{{ url_for('admin_results') }}">View Results</a>
+</div>
+{% endblock %}

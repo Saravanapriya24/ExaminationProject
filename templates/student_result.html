@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Result: {{ result['exam_title'] }}{% endblock %}
+{% block content %}
+<h1>Result - {{ result['exam_title'] }}</h1>
+<p><strong>Score:</strong> {{ result['score'] }} / {{ result['total_questions'] }}</p>
+<p><strong>Submitted At:</strong> {{ result['submitted_at'] }}</p>
+
+<h2 class="mt">Your Answers</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th>Your Answer</th>
+      <th>Correct?</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in answers %}
+      <tr>
+        <td>{{ a['question_text'] }}</td>
+        <td>{{ a['selected_option_text'] if a['selected_option_text'] else 'No answer' }}</td>
+        <td>{{ 'Yes' if a['is_correct'] else 'No' }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="3">No answers recorded.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('student_results') }}" class="btn secondary">Back to My Results</a>
+{% endblock %}

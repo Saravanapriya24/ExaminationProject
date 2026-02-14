@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Manage Questions{% endblock %}
+{% block content %}
+<h1>Questions for: {{ exam['title'] }}</h1>
+
+<div class="form-card">
+  <h2>Add Question</h2>
+  <form method="post">
+    <label for="question_text">Question Text</label>
+    <textarea id="question_text" name="question_text" rows="3" required></textarea>
+
+    <div class="options-grid">
+      <div>
+        <label for="option1">Option 1</label>
+        <input type="text" id="option1" name="option1" required />
+      </div>
+      <div>
+        <label for="option2">Option 2</label>
+        <input type="text" id="option2" name="option2" required />
+      </div>
+      <div>
+        <label for="option3">Option 3</label>
+        <input type="text" id="option3" name="option3" required />
+      </div>
+      <div>
+        <label for="option4">Option 4</label>
+        <input type="text" id="option4" name="option4" required />
+      </div>
+    </div>
+
+    <label>Correct Option</label>
+    <div class="radio-row">
+      {% for i in range(1, 5) %}
+        <label>
+          <input type="radio" name="correct_option" value="{{ i }}" required /> Option {{ i }}
+        </label>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="btn primary">Add Question</button>
+    <a href="{{ url_for('admin_exams') }}" class="btn secondary">Back to Exams</a>
+  </form>
+</div>
+
+<h2 class="mt">Existing Questions</h2>
+{% if questions %}
+  <div class="question-list">
+    {% for q in questions %}
+      <div class="question-item">
+        <div class="question-header">
+          <strong>Q{{ loop.index }}.</strong> {{ q['question_text'] }}
+          <form method="post" action="{{ url_for('delete_question', question_id=q['id']) }}" class="inline-form" onsubmit="return confirm('Delete this question?');">
+            <button type="submit" class="btn small danger">Delete</button>
+          </form>
+        </div>
+        <ul class="option-list">
+          {% for opt in question_options[q['id']] %}
+            <li class="{% if opt['is_correct'] %}correct{% endif %}">
+              {{ opt['option_text'] }}
+              {% if opt['is_correct'] %}<span class="tag">Correct</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No questions added yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam: <%= exam.title %> - Online Exam</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="page-content">
+    <%- include('partials/flash') %>
+    
+    <h1><%= exam.title %></h1>
+    <p><%= exam.description %></p>
+    <p><strong>Time Limit:</strong> <%= exam.timeLimitMinutes %> minutes</p>
+
+    <div id="timer" class="timer">Time Remaining: --:--</div>
+
+    <form id="exam-form" method="post" action="/student/exams/<%= exam._id %>/submit">
+      <% questions.forEach((q, index) => { %>
+        <div class="exam-question">
+          <p><strong>Q<%= index + 1 %>.</strong> <%= q.questionText %></p>
+          <div class="options">
+            <% q.options.forEach((opt, optIndex) => { %>
+              <label class="option-item">
+                <input type="radio" name="question_<%= q._id %>" value="<%= optIndex %>" />
+                <%= opt.optionText %>
+              </label>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+
+      <button type="submit" class="btn primary">Submit Exam</button>
+    </form>
+
+    <p class="hint">Your answers will be auto-submitted when time is over.</p>
+  </main>
+
+  <%- include('partials/footer') %>
+  
+  <script>
+    // Simple countdown timer in seconds, injected from the backend
+    let remaining = parseInt('<%= remainingSeconds %>');
+
+    function formatTime(seconds) {
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function updateTimer() {
+      const timerEl = document.getElementById('timer');
+      if (!timerEl) return;
+
+      timerEl.textContent = 'Time Remaining: ' + formatTime(remaining);
+
+      if (remaining <= 0) {
+        // Auto-submit when time is up
+        timerEl.textContent = 'Time is up. Submitting...';
+        document.getElementById('exam-form').submit();
+        return;
+      }
+
+      remaining -= 1;
+      setTimeout(updateTimer, 1000);
+    }
+
+    // Start the timer when the page finishes loading
+    window.addEventListener('load', function () {
+      updateTimer();
+    });
+  </script>
+</body>
+</html>

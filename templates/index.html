@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Home - Online Exam{% endblock %}
+{% block content %}
+<div class="center-card">
+  <h1>Online Examination System</h1>
+  <p>Welcome to the simple online examination platform.</p>
+  <div class="actions">
+    <a href="{{ url_for('login') }}" class="btn primary">Login</a>
+    <a href="{{ url_for('register') }}" class="btn secondary">Student Registration</a>
+  </div>
+  <p class="hint">Default admin credentials: <strong>admin / admin123</strong></p>
+</div>
+{% endblock %}
